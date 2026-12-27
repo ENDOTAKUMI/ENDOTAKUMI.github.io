@@ -23,7 +23,7 @@ This is a static portfolio website for ENDO Takumi (遠藤 拓巳), hosted on Gi
 ├── js/
 │   └── script.js      # Camera, navigation highlight, photo viewer
 └── img/
-    ├── *.png          # Original images (not loaded by the page)
+    ├── favicon.svg
     └── web/           # Resized WebP files the page loads
 ```
 
@@ -50,10 +50,10 @@ Sections: `#top` (hero), `#profile`, `#works`, `#contact`.
 ### Making Content Changes
 
 **Adding new event entries** (most common task):
-1. Add the original image to `img/` (event##.png format)
-2. Create both WebP sizes:
+1. Keep the original photo outside the repository
+2. Create both WebP sizes from it (event## format):
    ```bash
-   for w in 800 1600; do cwebp -metadata icc -q 78 -resize $w 0 img/event10.png -o img/web/event10-$w.webp; done
+   for w in 800 1600; do cwebp -metadata icc -q 78 -resize $w 0 /path/to/original.png -o img/web/event10-$w.webp; done
    ```
 3. Copy an existing `<article class="work">` in index.html into the matching `<section class="year">` (newest first; add a new year section if needed)
 4. Update the `id`, image paths and `height`, title, description, links, and the title repeated in `aria-label`, `alt` and the visually hidden link text
@@ -81,4 +81,4 @@ The site includes `<meta name="robots" content="noindex,nofollow" />` - this pre
 
 ### Image Optimization
 
-Original PNGs in `img/` are large (up to 28MB). Never reference them from index.html; use the WebP files in `img/web/`.
+Commit only the resized WebP files in `img/web/`, not original photos. The originals of event01-09 and the profile icon were removed from `img/` but remain in the git history (for example `git show d332f18:img/event01.png > event01.png`).
