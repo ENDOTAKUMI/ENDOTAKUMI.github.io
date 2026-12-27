@@ -1,169 +1,201 @@
-var elemTop = [];
+(() => {
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-/**
- * Caches the top offset of each `.scroll-point` element relative to the
- * sticky header, used as anchor thresholds for nav highlighting.
- */
-function PositionCheck() {
-  var headerH = $("#header").outerHeight(true);
-  $(".scroll-point").each(function (i) {
-    elemTop[i] = Math.round(parseInt($(this).offset().top - headerH - 10));
-  });
-}
+  /*===========================================================*/
+  /* Camera */
+  /*===========================================================*/
 
-/**
- * Highlights the nav item matching the current scroll position.
- *
- * Conditions are evaluated from the last section first so the previously
- * unreachable Contact branch becomes effective. An `atBottom` fallback
- * forces the last section to stay current when the viewport is tall enough
- * that the scroll never reaches `elemTop[2]`.
- */
-function ScrollAnime() {
-  var scroll = Math.round($(window).scrollTop());
-  var atBottom = scroll + $(window).height() >= $(document).height() - 5;
-  var NavElem = $("#pc-nav li");
-  $("#pc-nav li").removeClass("current");
-  if (atBottom || scroll >= elemTop[2]) {
-    $(NavElem[2]).addClass("current");
-  } else if (scroll >= elemTop[1]) {
-    $(NavElem[1]).addClass("current");
-  } else if (scroll >= elemTop[0]) {
-    $(NavElem[0]).addClass("current");
+  const camera = document.getElementById("camera");
+  const squish = camera.querySelector(".squish");
+  const prints = document.getElementById("prints");
+  const hint = document.getElementById("hint");
+
+  /** Shots are read from the works list, so new entries appear here too. */
+  const shots = [...document.querySelectorAll(".work[data-shot]")].map((work) => ({
+    id: work.id,
+    title: work.querySelector("h4").textContent,
+    src: work.querySelector("img").getAttribute("src"),
+  }));
+
+  const STIFFNESS = 230;
+  const DAMPING = 9;
+  const FLOOR = 120; // y of the camera's base in SVG units
+
+  let scale = 1;
+  let velocity = 0;
+  let target = 1;
+  let frame = 0;
+  let lastTime = 0;
+  let held = false;
+  let faceTimer = 0;
+  let shotCount = 0;
+  let currentPrint = null;
+
+  /** Draws the camera squashed to `scale`, widening as it gets shorter. */
+  function drawSquish() {
+    const wide = 1 + (1 - scale) * 0.6;
+    squish.setAttribute("transform", `matrix(${wide} 0 0 ${scale} 0 ${FLOOR * (1 - scale)})`);
   }
-}
 
-$("#pc-nav a,#g-nav a").click(function () {
-  var elmHash = $(this).attr("href");
-  var headerH = $("#header").outerHeight(true);
-  var pos = Math.round($(elmHash).offset().top - headerH);
-  $("body,html").animate({ scrollTop: pos }, 500);
-  return false;
-});
+  /** Advances the spring by one frame until it settles on `target`. */
+  function stepSpring(now) {
+    const dt = Math.min(0.032, (now - lastTime) / 1000) / 4;
+    lastTime = now;
+    for (let i = 0; i < 4; i++) {
+      velocity += (STIFFNESS * (target - scale) - DAMPING * velocity) * dt;
+      scale += velocity * dt;
+    }
+    const settled = Math.abs(velocity) + Math.abs(target - scale) < 0.004;
+    if (settled) scale = target;
+    drawSquish();
+    frame = settled ? 0 : requestAnimationFrame(stepSpring);
+  }
 
-$(".openbtn").click(function () {
-  $(this).toggleClass("active");
-  $("#g-nav").toggleClass("panelactive");
-});
-
-$("#g-nav a").click(function () {
-  $(".openbtn").removeClass("active");
-  $("#g-nav").removeClass("panelactive");
-});
-
-$("body").scrollgress({
-  height: "5px",
-  color: "rgb(9, 63, 180)",
-});
-
-/**
- * Toggles the page-top button between its hidden (`RightMove`) and
- * visible (`LeftMove`) states based on the scroll offset.
- */
-function PageTopAnime() {
-  var scroll = $(window).scrollTop();
-  if (scroll >= 200) {
-    $("#page-top").removeClass("RightMove");
-    $("#page-top").addClass("LeftMove");
-  } else {
-    if ($("#page-top").hasClass("LeftMove")) {
-      $("#page-top").removeClass("LeftMove");
-      $("#page-top").addClass("RightMove");
+  function springTo(value) {
+    target = value;
+    if (reducedMotion.matches) {
+      scale = 1;
+      drawSquish();
+    } else if (!frame) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(stepSpring);
     }
   }
-}
 
-$("#page-top").click(function () {
-  $("body,html").animate(
-    {
-      scrollTop: 0,
-    },
-    500
-  );
-  return false;
-});
+  /** Moves the current print to the pile, alternating left and right. */
+  function filePrint(print, index) {
+    const side = index % 2 ? 1 : -1;
+    const row = Math.floor(index / 2) % 4;
+    print.style.setProperty("--x", `${side * (66 - row * 5)}%`);
+    print.style.setProperty("--y", `${-6 - row * 17}%`);
+    print.style.setProperty("--r", `${side * (4 + row * 3)}deg`);
+    print.classList.replace("is-out", "is-filed");
+  }
 
-/**
- * Adds or removes scroll-triggered animation classes (`bgLRextend`,
- * `bgappear`, `fadeUp`, `flipLeft`) as their trigger elements enter or
- * leave the viewport.
- */
-function fadeAnime() {
-  $(".bgLRextendTrigger").each(function () {
-    var elemPos = $(this).offset().top - 50;
-    var scroll = $(window).scrollTop();
-    var windowHeight = $(window).height();
-    if (scroll >= elemPos - windowHeight) {
-      $(this).addClass("bgLRextend");
-    } else {
-      $(this).removeClass("bgLRextend");
-    }
+  /** Prints the next shot; the same event is never on the table twice. */
+  function printShot() {
+    if (!shots.length) return;
+    const index = shotCount % shots.length;
+    const shot = shots[index];
+
+    if (currentPrint) filePrint(currentPrint, shotCount - 1);
+    if (index === 0) prints.replaceChildren();
+
+    const print = document.createElement("a");
+    const image = document.createElement("img");
+    const label = document.createElement("span");
+    print.className = "print";
+    print.href = `#${shot.id}`;
+    image.src = shot.src;
+    image.alt = "";
+    label.textContent = shot.title;
+    print.append(image, label);
+    prints.append(print);
+    print.getBoundingClientRect(); // commit the start position before moving
+    print.classList.add("is-out");
+
+    currentPrint = print;
+    shotCount++;
+    new Image().src = shots[shotCount % shots.length].src;
+  }
+
+  function announceShot() {
+    const index = (shotCount - 1) % shots.length;
+    hint.textContent =
+      index === shots.length - 1
+        ? `${shots.length}枚ぜんぶ撮れました。もう一度押すと、最初の写真に戻ります。`
+        : `${shots[index].title}の写真です。写真を押すと、活動の説明へ移ります。`;
+  }
+
+  function press() {
+    if (held) return;
+    held = true;
+    clearTimeout(faceTimer);
+    camera.dataset.face = "press";
+    springTo(0.74);
+  }
+
+  function release() {
+    if (!held) return;
+    held = false;
+    camera.dataset.face = "happy";
+    springTo(1);
+    faceTimer = setTimeout(() => (camera.dataset.face = "smile"), 1100);
+  }
+
+  camera.addEventListener("pointerdown", (event) => {
+    if (event.button === 0) press();
   });
-  $(".bgappearTrigger").each(function () {
-    var elemPos = $(this).offset().top - 50;
-    var scroll = $(window).scrollTop();
-    var windowHeight = $(window).height();
-    if (scroll >= elemPos - windowHeight) {
-      $(this).addClass("bgappear");
-    } else {
-      $(this).removeClass("bgappear");
-    }
+  addEventListener("pointerup", release);
+  addEventListener("pointercancel", release);
+  camera.addEventListener("keydown", (event) => {
+    if (event.key === " " || event.key === "Enter") press();
   });
-  $(".fadeUpTrigger").each(function () {
-    var elemPos = $(this).offset().top - 50;
-    var scroll = $(window).scrollTop();
-    var windowHeight = $(window).height();
-    if (scroll >= elemPos - windowHeight) {
-      $(this).addClass("fadeUp");
-    } else {
-      $(this).removeClass("fadeUp");
-    }
+  camera.addEventListener("keyup", release);
+  camera.addEventListener("blur", release);
+
+  camera.addEventListener("click", () => {
+    // Assistive technology may click without any pointer or key event.
+    press();
+    setTimeout(release, 90);
+    printShot();
+    announceShot();
   });
 
-  $(".flipLeftTrigger").each(function () {
-    var elemPos = $(this).offset().top - 50;
-    var scroll = $(window).scrollTop();
-    var windowHeight = $(window).height();
-    if (scroll >= elemPos - windowHeight) {
-      $(this).addClass("flipLeft");
-    } else {
-      $(this).removeClass("flipLeft");
-    }
-  });
-}
+  // Page-load moment: the camera hops once and prints the newest shot.
+  if (shots.length) {
+    if (!reducedMotion.matches) scale = 0.7;
+    springTo(1);
+    printShot();
+  }
 
-$(window).on("resize", function () {
-  sliderSet();
-});
+  /*===========================================================*/
+  /* Navigation: mark the section being read */
+  /*===========================================================*/
 
-$(window).scroll(function () {
-  PageTopAnime();
-  PositionCheck();
-  ScrollAnime();
-  fadeAnime();
-});
+  const navLinks = [...document.querySelectorAll("#header li a")];
+  const sections = navLinks.map((link) => document.querySelector(link.hash));
 
-$(window).on("load", function () {
-  $("#splash-logo").delay(1200).fadeOut("slow");
-
-  $("#splash")
-    .delay(1500)
-    .fadeOut("slow", function () {
-      $("body").addClass("appear");
-      sliderSet();
-      PositionCheck();
-      ScrollAnime();
-      PageTopAnime();
-
-      $(".open").each(function (index, element) {
-        var Title = $(element).children(".title");
-        $(Title).addClass("close");
-        var Box = $(element).children(".box");
-        $(Box).slideDown(500);
-      });
+  function markCurrentSection() {
+    const line = innerHeight * 0.4;
+    const atBottom = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 5;
+    let current = sections.findLastIndex((section) => section.getBoundingClientRect().top <= line);
+    if (atBottom) current = sections.length - 1;
+    navLinks.forEach((link, i) => {
+      if (i === current) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
     });
+  }
 
-  $(".splashbg").on("animationend", function () {
-    fadeAnime();
+  addEventListener("scroll", markCurrentSection, { passive: true });
+  addEventListener("resize", markCurrentSection);
+  markCurrentSection();
+
+  /*===========================================================*/
+  /* Viewer */
+  /*===========================================================*/
+
+  const viewer = document.getElementById("viewer");
+  const viewerImage = document.getElementById("viewer-image");
+  const viewerTitle = document.getElementById("viewer-title");
+
+  document.querySelectorAll(".photo").forEach((button) => {
+    button.addEventListener("click", () => {
+      const image = button.querySelector("img");
+      const { width, height } = image.attributes;
+      viewerImage.width = width.value;
+      viewerImage.height = height.value;
+      viewer.style.setProperty("--ratio", width.value / height.value);
+      viewerImage.src = image.getAttribute("src").replace("-800.", "-1600.");
+      viewerImage.alt = image.alt;
+      viewerTitle.textContent = button.parentElement.querySelector("h4").textContent;
+      viewer.showModal();
+    });
   });
-});
+
+  document.getElementById("viewer-close").addEventListener("click", () => viewer.close());
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("close", () => viewerImage.removeAttribute("src"));
+})();

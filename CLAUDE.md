@@ -8,10 +8,8 @@ This is a static portfolio website for ENDO Takumi (遠藤 拓巳), hosted on Gi
 
 ## Technology Stack
 
-- Pure HTML/CSS/JavaScript (no build process)
-- jQuery 3.4.1 for DOM manipulation and animations
-- scrollgress library for scroll progress bar
-- FontAwesome 5.6.1 for social icons
+- Pure HTML/CSS/JavaScript (no build process, no libraries)
+- Google Fonts: Mochiy Pop One (display), Zen Kaku Gothic New (body)
 - Japanese language content (lang="ja")
 
 ## Project Structure
@@ -20,80 +18,56 @@ This is a static portfolio website for ENDO Takumi (遠藤 拓巳), hosted on Gi
 ├── index.html          # Main single-page application
 ├── css/
 │   ├── reset.css      # CSS reset styles
-│   ├── parts.css      # Component styles (buttons, animations)
+│   ├── parts.css      # Design tokens and components (camera, prints, photos, viewer)
 │   └── layout.css     # Layout and page structure
 ├── js/
-│   └── script.js      # All JavaScript functionality
-└── img/               # Event images and assets
+│   └── script.js      # Camera, navigation highlight, photo viewer
+└── img/
+    ├── *.png          # Original images (not loaded by the page)
+    └── web/           # Resized WebP files the page loads
 ```
+
+## Design
+
+The hero is an instant camera character, because the owner is the photographer at most of the events listed. Pressing it prints event photos.
+
+- **Colors** are yellow, turquoise, purple and pink, named by role in `css/parts.css`. `--press` (pink) is reserved for the most important things to press: the shutter and the contact links.
+- **Motion** needs a reason. The camera and buttons respond to presses; the only automatic motion is one print on page load. Do not add scroll-triggered entrances or a splash screen.
+- `prefers-reduced-motion` disables all movement.
 
 ## Architecture
 
-### Single-Page Application Flow
+Sections: `#top` (hero), `#profile`, `#works`, `#contact`.
 
-The site is a single-page application with three main sections:
-1. **Profile** (#profile) - Personal introduction and background
-2. **Works** (#works) - Portfolio of event participation/organization
-3. **Contact** (#contact) - Social media links
+`js/script.js` has three parts:
 
-### Navigation System
-
-Two navigation menus exist:
-- **Desktop navigation** (#pc-nav) - Always visible header navigation
-- **Mobile navigation** (#g-nav) - Slide-up menu triggered by hamburger button (.openbtn)
-
-Both use smooth scrolling to section anchors and highlight the current section based on scroll position.
-
-### Animation System
-
-The site heavily uses scroll-triggered animations defined in js/script.js:
-
-1. **Loading animation**: Splash screen (#splash) with logo fade-in/out on page load
-2. **Scroll animations**:
-   - `.bgLRextend` / `.bgappear` - Background extend and text appear effects
-   - `.fadeUp` - Fade up from bottom
-   - `.flipLeft` - Flip/rotate effect
-3. **Current section detection**: Highlights active navigation based on scroll position
-4. **Scroll progress bar**: scrollgress library shows reading progress
-5. **Page-top button**: Appears after 200px scroll
-
-### Key JavaScript Functions
-
-- `PositionCheck()` - Calculates section positions for navigation highlighting
-- `ScrollAnime()` - Updates navigation current state based on scroll
-- `fadeAnime()` - Triggers scroll-based animation classes
-- `PageTopAnime()` - Shows/hides scroll-to-top button
-
-All animations are triggered by adding/removing CSS classes as elements enter/exit viewport.
+1. **Camera** - spring physics for the squash, and the prints. Shots are read from `.work[data-shot]` elements, so the works list is the single source of data.
+2. **Navigation** - sets `aria-current` on the header link of the section being read.
+3. **Viewer** - a `<dialog>` that enlarges any `.photo`. It derives the large file name by replacing `-800.` with `-1600.`.
 
 ## Development Workflow
 
 ### Making Content Changes
 
 **Adding new event entries** (most common task):
-1. Add new image to `img/` directory (event##.png format)
-2. Copy an existing works-area section in index.html (lines 86-104, 106-122, etc.)
-3. Update image src, event title, description, and external link
-4. Event sections are ordered chronologically (newest first)
+1. Add the original image to `img/` (event##.png format)
+2. Create both WebP sizes:
+   ```bash
+   for w in 800 1600; do cwebp -metadata icc -q 78 -resize $w 0 img/event10.png -o img/web/event10-$w.webp; done
+   ```
+3. Copy an existing `<article class="work">` in index.html into the matching `<section class="year">` (newest first; add a new year section if needed)
+4. Update the `id`, image paths and `height`, title, description, links, and the title repeated in `aria-label`, `alt` and the visually hidden link text
+5. Keep `data-shot` only if the owner took photos at the event; it adds the photo to the hero camera
 
-**Styling changes**:
-- Component/animation styles: `css/parts.css`
-- Layout/structure: `css/layout.css`
-- Base reset: `css/reset.css` (rarely modified)
-
-**Animation changes**:
-- Animation triggers and logic: `js/script.js`
-- Animation styling (transitions, transforms): `css/parts.css`
+A year with one event is laid out as a single row automatically.
 
 ### Testing
 
-Since this is a static site with no build process:
-1. Open `index.html` directly in a browser, or
-2. Use a local server: `python -m http.server 8000`
-3. Test all three sections (Profile, Works, Contact)
-4. Test responsive menu (mobile view)
-5. Test scroll animations by scrolling through sections
-6. Verify smooth scrolling navigation works
+1. Run `python3 -m http.server 8000` and open http://localhost:8000
+2. Press the camera with mouse, touch, and keyboard (Space / Enter)
+3. Check the header links, photo viewer, and external links
+4. Check mobile widths (390px and 340px) for horizontal overflow
+5. Check with "reduce motion" enabled
 
 ### Deployment
 
@@ -105,20 +79,6 @@ The site is deployed via GitHub Pages. Changes pushed to the main branch are aut
 
 The site includes `<meta name="robots" content="noindex,nofollow" />` - this prevents search engine indexing. Remove this tag if the site should be publicly searchable.
 
-### External Dependencies (CDN)
-
-The site relies on these external resources:
-- jQuery (code.jquery.com)
-- scrollgress (cdnjs.cloudflare.com)
-- FontAwesome (use.fontawesome.com)
-- Google Fonts - Lato font (fonts.googleapis.com)
-
-Changes to these dependencies require updating the CDN URLs in index.html.
-
 ### Image Optimization
 
-Event images in `img/` are quite large (some over 13MB). Consider optimizing images before adding them to reduce page load time.
-
-### Current Branch Context
-
-As indicated by git status, the current branch is `feature/add_event` which suggests this is used for adding new event entries to the portfolio. This branch should be merged to `main` after completing event additions.
+Original PNGs in `img/` are large (up to 28MB). Never reference them from index.html; use the WebP files in `img/web/`.

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ja">
 
 <head>
@@ -6,320 +6,308 @@
   <title>ENDO Takumi | 遠藤 拓巳のポートフォリオサイト</title>
   <meta name="description" content="遠藤 拓巳のポートフォリオサイト" />
   <meta name="robots" content="noindex,nofollow" />
-  <meta name="keywords" content="" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <link href="https://use.fontawesome.com/releases/v5.6.1/css/all.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css?family=Lato:900&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#f8d348" />
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap"
+    rel="stylesheet" />
   <link rel="stylesheet" type="text/css" href="css/reset.css" />
   <link rel="stylesheet" type="text/css" href="css/parts.css" />
   <link rel="stylesheet" type="text/css" href="css/layout.css" />
 </head>
 
 <body>
-  <!-- Splash screen: shown on initial page load, then fades out -->
-  <div id="splash">
-    <div id="splash-logo">
-      <div class="bgextend bgLRextend">
-        <span class="bgappear">ENDO Takumi</span>
+  <!-- Camera artwork shared by the hero and the contact section -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+    <symbol id="camera-shutter" viewBox="-160 -130 320 250" overflow="visible">
+      <path class="c-press" d="M-104-78v-20q0-12 12-12h32q12 0 12 12v20z" />
+    </symbol>
+    <symbol id="camera-body" viewBox="-160 -130 320 250" overflow="visible">
+      <path class="c-side" d="M14-76l8-26q3-10 14-10h52q11 0 14 10l8 26z" />
+      <rect class="c-glass" x="42" y="-100" width="40" height="16" rx="8" />
+      <path class="c-main"
+        d="M-104-82H104C134-82 143-66 146-40C151-4 151 30 147 72C145 100 132 112 104 112H-104C-132 112-145 100-147 72C-151 30-151-4-146-40C-143-66-134-82-104-82Z" />
+      <path class="c-line" d="M-147 66H-52M52 66H147" />
+      <circle class="c-ring" cy="6" r="60" />
+      <circle class="c-glass" cy="6" r="38" />
+      <circle class="c-shine" cx="-14" cy="-8" r="10" />
+      <circle class="c-shine" cx="13" cy="19" r="5" />
+      <ellipse class="c-cheek" cx="-107" cy="36" rx="15" ry="9" />
+      <ellipse class="c-cheek" cx="107" cy="36" rx="15" ry="9" />
+    </symbol>
+    <symbol id="face-smile" viewBox="-160 -130 320 250" overflow="visible">
+      <ellipse class="c-eye" cx="-104" cy="4" rx="8" ry="11" />
+      <ellipse class="c-eye" cx="104" cy="4" rx="8" ry="11" />
+      <path class="c-line" d="M-13 86q13 12 26 0" />
+    </symbol>
+    <symbol id="face-press" viewBox="-160 -130 320 250" overflow="visible">
+      <path class="c-line" d="M-116-8l22 12-22 12M116-8l-22 12 22 12M-15 90q8-9 15 0t15 0" />
+    </symbol>
+    <symbol id="face-happy" viewBox="-160 -130 320 250" overflow="visible">
+      <path class="c-line" d="M-118 9q14-20 28 0M90 9q14-20 28 0" />
+      <path class="c-eye" d="M-14 82h28q-2 19-14 19t-14-19Z" />
+    </symbol>
+  </svg>
+
+  <a class="skip" href="#profile">本文へ移動</a>
+
+  <!-- Header: site logo and navigation -->
+  <header id="header">
+    <a class="logo" href="#top">ENDO Takumi</a>
+    <nav aria-label="ページ内">
+      <ul>
+        <li><a href="#profile">プロフィール</a></li>
+        <li><a href="#works">活動</a></li>
+        <li><a href="#contact">連絡先</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero: press the camera to print photos taken from the works below -->
+    <section id="top">
+      <div class="intro">
+        <h1>遠藤 拓巳</h1>
+        <p class="lead">Webとアプリをつくるエンジニアです。技術イベントでは、写真を撮っています。</p>
+        <p class="hint" id="hint" aria-live="polite">カメラを押すと、イベントの写真が出てきます。</p>
       </div>
-    </div>
-  </div>
-  <div class="splashbg"></div>
+      <div class="stage">
+        <div class="prints" id="prints"></div>
+        <button id="camera" type="button" aria-label="シャッターを押す" data-face="smile">
+          <svg viewBox="-160 -130 320 250" aria-hidden="true">
+            <g class="squish">
+              <g class="shutter"><use href="#camera-shutter" x="-160" y="-130" width="320" height="250" /></g>
+              <use href="#camera-body" x="-160" y="-130" width="320" height="250" />
+              <use class="face smile" href="#face-smile" x="-160" y="-130" width="320" height="250" />
+              <use class="face press" href="#face-press" x="-160" y="-130" width="320" height="250" />
+              <use class="face happy" href="#face-happy" x="-160" y="-130" width="320" height="250" />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </section>
 
-  <div id="wrapper">
-    <!-- Header: site logo and desktop navigation -->
-    <header id="header">
-      <h1>
-        <a href="#"><span class="bgextend bgLRextendTrigger"><span class="bgappearTrigger">ENDO Takumi</span></span></a>
-      </h1>
+    <!-- Profile: personal introduction and background -->
+    <section id="profile">
+      <img class="portrait" src="img/web/icon.webp" width="512" height="512" alt="商店街で笑う遠藤 拓巳" />
+      <div>
+        <h2>プロフィール</h2>
+        <p class="name">遠藤 拓巳（えんどう たくみ）</p>
+        <p>2001年生まれ。社会人3年目のエンジニア。</p>
+        <p>日本工学院専門学校ITカレッジITスペシャリスト科卒業。</p>
+        <p>Flutter、Next.js、Laravelなどを用いて開発。</p>
+      </div>
+    </section>
 
-      <nav id="pc-nav">
-        <ul>
-          <li>
-            <a href="#profile"><span class="bgextend bgLRextendTrigger"><span
-                  class="bgappearTrigger">Profile</span></span></a>
-          </li>
-          <li>
-            <a href="#works"><span class="bgextend bgLRextendTrigger"><span
-                  class="bgappearTrigger">Works</span></span></a>
-          </li>
-          <li>
-            <a href="#contact"><span class="bgextend bgLRextendTrigger"><span
-                  class="bgappearTrigger">Contact</span></span></a>
-          </li>
+    <!-- Works: event organization entries grouped by year (newest first).
+         Entries with `data-shot` are also printed by the hero camera. -->
+    <section id="works">
+      <div class="inner">
+        <h2>活動</h2>
+        <p class="section-lead">技術イベントの運営に参加しています。写真を押すと、大きく見られます。</p>
+          <section class="year" aria-labelledby="year-2026">
+            <h3 id="year-2026">2026</h3>
+            <div class="album">
+              <!-- Kotlin Fest 2026 -->
+              <article class="work" id="kotlin-fest-2026" data-shot>
+                <button class="photo" type="button" aria-label="Kotlin Fest 2026の写真を大きく見る">
+                  <img src="img/web/event09-800.webp" srcset="img/web/event09-800.webp 800w, img/web/event09-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="1067" alt="Kotlin Fest 2026の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>Kotlin Fest 2026</h4>
+                  <p>撮影を担当しました。（当日スタッフ）</p>
+                  <p class="links">
+                    <a class="pill" href="https://2026.kotlinfest.dev/" target="_blank" rel="noopener">公式サイト<span class="visually-hidden">（Kotlin Fest 2026）</span></a>
+                  </p>
+                </div>
+              </article>
+              <!-- FlutterKaigi 2026 -->
+              <article class="work" id="flutterkaigi-2026" data-shot>
+                <button class="photo" type="button" aria-label="FlutterKaigi 2026の写真を大きく見る">
+                  <img src="img/web/event08-800.webp" srcset="img/web/event08-800.webp 800w, img/web/event08-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="996" alt="FlutterKaigi 2026の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>FlutterKaigi 2026</h4>
+                  <p>スポンサーチームサブリーダー、当日撮影を担当しました。</p>
+                  <p class="links">
+                    <a class="pill" href="https://2026.flutterkaigi.jp/" target="_blank" rel="noopener">公式サイト<span class="visually-hidden">（FlutterKaigi 2026）</span></a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="year" aria-labelledby="year-2025">
+            <h3 id="year-2025">2025</h3>
+            <div class="album">
+              <!-- FlutterKaigi 2025 -->
+              <article class="work" id="flutterkaigi-2025" data-shot>
+                <button class="photo" type="button" aria-label="FlutterKaigi 2025の写真を大きく見る">
+                  <img src="img/web/event07-800.webp" srcset="img/web/event07-800.webp 800w, img/web/event07-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="1067" alt="FlutterKaigi 2025の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>FlutterKaigi 2025</h4>
+                  <p>スポンサーチームサブリーダー、当日撮影を担当しました。</p>
+                  <p class="links">
+                    <a class="pill" href="https://2025.flutterkaigi.jp/" target="_blank" rel="noopener">公式サイト<span class="visually-hidden">（FlutterKaigi 2025）</span></a>
+                  <a class="link" href="https://note.com/endo_takumi/n/nec8683a8dc8e?sub_rt=share_pw" target="_blank" rel="noopener">開催レポート<span class="visually-hidden">（FlutterKaigi 2025）</span></a>
+                  </p>
+                </div>
+              </article>
+              <!-- Kotlin Fest 2025 -->
+              <article class="work" id="kotlin-fest-2025" data-shot>
+                <button class="photo" type="button" aria-label="Kotlin Fest 2025の写真を大きく見る">
+                  <img src="img/web/event06-800.webp" srcset="img/web/event06-800.webp 800w, img/web/event06-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="838" alt="Kotlin Fest 2025の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>Kotlin Fest 2025</h4>
+                  <p>撮影を担当しました。（当日スタッフ）</p>
+                  <p class="links">
+                    <a class="pill" href="https://2025.kotlinfest.dev/" target="_blank" rel="noopener">公式サイト<span class="visually-hidden">（Kotlin Fest 2025）</span></a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="year" aria-labelledby="year-2024">
+            <h3 id="year-2024">2024</h3>
+            <div class="album">
+              <!-- FlutterKaigi 2024 -->
+              <article class="work" id="flutterkaigi-2024" data-shot>
+                <button class="photo" type="button" aria-label="FlutterKaigi 2024の写真を大きく見る">
+                  <img src="img/web/event05-800.webp" srcset="img/web/event05-800.webp 800w, img/web/event05-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="1067" alt="FlutterKaigi 2024の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>FlutterKaigi 2024</h4>
+                  <p>スポンサーチームリーダー、当日撮影を担当しました。</p>
+                  <p class="links">
+                    <a class="pill" href="https://flutterkaigi.jp/2024/" target="_blank" rel="noopener">公式サイト<span class="visually-hidden">（FlutterKaigi 2024）</span></a>
+                  <a class="link" href="https://note.com/endo_takumi/n/nd40e71939882?sub_rt=share_pw" target="_blank" rel="noopener">開催レポート<span class="visually-hidden">（FlutterKaigi 2024）</span></a>
+                  </p>
+                </div>
+              </article>
+              <!-- Kotlin Fest 2024 -->
+              <article class="work" id="kotlin-fest-2024" data-shot>
+                <button class="photo" type="button" aria-label="Kotlin Fest 2024の写真を大きく見る">
+                  <img src="img/web/event04-800.webp" srcset="img/web/event04-800.webp 800w, img/web/event04-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="1067" alt="Kotlin Fest 2024の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>Kotlin Fest 2024</h4>
+                  <p>撮影を担当しました。（当日スタッフ）</p>
+                  <p class="links">
+                    <a class="pill" href="https://www.kotlinfest.dev/" target="_blank" rel="noopener">公式サイト<span class="visually-hidden">（Kotlin Fest 2024）</span></a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="year" aria-labelledby="year-2023">
+            <h3 id="year-2023">2023</h3>
+            <div class="album">
+              <!-- FlutterKaigi 2023 -->
+              <article class="work" id="flutterkaigi-2023" data-shot>
+                <button class="photo" type="button" aria-label="FlutterKaigi 2023の写真を大きく見る">
+                  <img src="img/web/event03-800.webp" srcset="img/web/event03-800.webp 800w, img/web/event03-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="1067" alt="FlutterKaigi 2023の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>FlutterKaigi 2023</h4>
+                  <p>撮影を担当しました。</p>
+                  <p class="links">
+                    <a class="pill" href="https://flutterkaigi.jp/2023/" target="_blank" rel="noopener">公式サイト<span class="visually-hidden">（FlutterKaigi 2023）</span></a>
+                  <a class="link" href="https://note.com/endo_takumi/n/n5ebcacfd9c66?sub_rt=share_pw" target="_blank" rel="noopener">開催レポート<span class="visually-hidden">（FlutterKaigi 2023）</span></a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="year" aria-labelledby="year-2020">
+            <h3 id="year-2020">2020</h3>
+            <div class="album">
+              <!-- PHPerKaigi 2020 -->
+              <article class="work" id="phperkaigi-2020">
+                <button class="photo" type="button" aria-label="PHPerKaigi 2020の写真を大きく見る">
+                  <img src="img/web/event02-800.webp" srcset="img/web/event02-800.webp 800w, img/web/event02-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="1067" alt="PHPerKaigi 2020の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>PHPerKaigi 2020</h4>
+                  <p>受付スタッフを担当しました。（当日スタッフ）</p>
+                  <p class="links">
+                    <a class="pill" href="https://phperkaigi.jp/2020/" target="_blank" rel="noopener">公式サイト<span class="visually-hidden">（PHPerKaigi 2020）</span></a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="year" aria-labelledby="year-2019">
+            <h3 id="year-2019">2019</h3>
+            <div class="album">
+              <!-- Kotlin Fest 2019 -->
+              <article class="work" id="kotlin-fest-2019" data-shot>
+                <button class="photo" type="button" aria-label="Kotlin Fest 2019の写真を大きく見る">
+                  <img src="img/web/event01-800.webp" srcset="img/web/event01-800.webp 800w, img/web/event01-1600.webp 1600w"
+                    sizes="(max-width: 720px) 90vw, 520px" width="1600" height="1067" alt="Kotlin Fest 2019の集合写真" loading="lazy" />
+                </button>
+                <div class="caption">
+                  <h4>Kotlin Fest 2019</h4>
+                  <p>撮影を担当しました。（当日スタッフ）</p>
+                  <p class="links">
+                    <a class="pill" href="https://kotlin.connpass.com/event/129860/" target="_blank" rel="noopener">イベント詳細ページ<span class="visually-hidden">（Kotlin Fest 2019）</span></a>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+      </div>
+    </section>
+
+    <!-- Contact: links to social media accounts -->
+    <section id="contact">
+      <div class="inner">
+        <h2>連絡先</h2>
+        <p class="section-lead">ご連絡は各種SNSからお願いします。</p>
+        <ul class="accounts">
+          <li><a href="https://twitter.com/endotakumi_dev" target="_blank" rel="noopener"><b>X</b><span>@endotakumi_dev</span></a></li>
+          <li><a href="https://www.instagram.com/endo_takumi_photo/" target="_blank" rel="noopener"><b>Instagram</b><span>@endo_takumi_photo</span></a></li>
+          <li><a href="https://github.com/ENDOTAKUMI" target="_blank" rel="noopener"><b>GitHub</b><span>ENDOTAKUMI</span></a></li>
         </ul>
-      </nav>
-    </header>
-
-    <!-- Hero: top lead text shown above the fold -->
-    <div id="top-main">
-      <p class="top-lead">
-        <span class="bgextend bgLRextendTrigger"><span class="bgappearTrigger">Endo Takumi</span></span><br /><span
-          class="bgextend bgLRextendTrigger"><span class="bgappearTrigger">Portfolio</span></span><br /><span
-          class="bgextend bgLRextendTrigger"><span class="bgappearTrigger">Site</span></span>
-      </p>
-    </div>
-
-    <div id="container">
-      <main id="main-area">
-        <!-- Profile: personal introduction and background -->
-        <section id="profile" class="scroll-point">
-          <div class="img flipLeftTrigger"></div>
-          <div class="content flipLeftTrigger">
-            <h2>
-              <span class="bgextend bgLRextendTrigger"><span class="bgappearTrigger">Profile</span></span>
-            </h2>
-            <p class="profile-lead">
-              <span class="bgextend bgLRextendTrigger"><span class="bgappearTrigger">
-                  遠藤 拓巳(えんどう たくみ)
-            </p>
-            <p>
-              2001年生まれ。<br />
-              社会人3年目のエンジニア。<br />
-              日本工学院専門学校ITカレッジITスペシャリスト科卒業。<br />
-              Flutter、Next.js、Laravelなどを用いて開発。<br />
-            </p>
-          </div>
-        </section>
-
-        <!-- Works: portfolio of event organization and design entries (newest first) -->
-        <section id="works" class="scroll-point">
-          <h2>
-            <span class="bgextend bgLRextendTrigger"><span class="bgappearTrigger">works</span></span>
-          </h2>
-
-          <!-- Kotlin Fest 2026 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event09.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>Kotlin Fest 2026</h3>
-                <p>撮影を担当しました。（当日スタッフ）</br>
-                </p>
-                <div class="btn">
-                  <a href="https://2026.kotlinfest.dev/" class="btnlinestretches3"
-                    target="_blank"><span>公式サイトへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- FlutterKaigi 2026 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event08.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>FlutterKaigi 2026</h3>
-                <p>スポンサーチームサブリーダー、当日撮影を担当しました。</br>
-                </p>
-                <div class="btn">
-                  <a href="https://2026.flutterkaigi.jp/" class="btnlinestretches3"
-                    target="_blank"><span>公式サイトへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- FlutterKaigi 2025 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event07.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>FlutterKaigi 2025</h3>
-                <p>スポンサーチームサブリーダー、当日撮影を担当しました。</br>
-                  <a href="https://note.com/endo_takumi/n/nec8683a8dc8e?sub_rt=share_pw"
-                    target="_blank">開催レポート(note)</a>
-                </p>
-                <div class="btn">
-                  <a href="https://2025.flutterkaigi.jp/" class="btnlinestretches3"
-                    target="_blank"><span>公式サイトへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Kotlin Fest 2025 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event06.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>Kotlin Fest 2025</h3>
-                <p>撮影を担当しました。（当日スタッフ）</br>
-                </p>
-                <div class="btn">
-                  <a href="https://2025.kotlinfest.dev/" class="btnlinestretches3"
-                    target="_blank"><span>公式サイトへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- FlutterKaigi 2024 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event05.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>FlutterKaigi 2024</h3>
-                <p>スポンサーチームリーダー、当日撮影を担当しました。</br>
-                  <a href="https://note.com/endo_takumi/n/nd40e71939882?sub_rt=share_pw"
-                    target="_blank">開催レポート(note)</a>
-                </p>
-                <div class="btn">
-                  <a href="https://flutterkaigi.jp/2024/" class="btnlinestretches3"
-                    target="_blank"><span>公式サイトへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-
-          <!-- Kotlin Fest 2024 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event04.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>Kotlin Fest 2024</h3>
-                <p>撮影を担当しました。（当日スタッフ）</br>
-                </p>
-                <div class="btn">
-                  <a href="https://www.kotlinfest.dev/" class="btnlinestretches3"
-                    target="_blank"><span>公式サイトへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- FlutterKaigi 2023 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event03.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>FlutterKaigi 2023</h3>
-                <p>撮影を担当しました。</br>
-                  <a href="https://note.com/endo_takumi/n/n5ebcacfd9c66?sub_rt=share_pw"
-                    target="_blank">開催レポート(note)</a>
-                </p>
-                <div class="btn">
-                  <a href="https://flutterkaigi.jp/2023/" class="btnlinestretches3"
-                    target="_blank"><span>公式サイトへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- PHPerKaigi 2020 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event02.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>PHPerKaigi 2020</h3>
-                <p>受付スタッフを担当しました。（当日スタッフ）</p>
-                <div class="btn">
-                  <a href="https://phperkaigi.jp/2020/" class="btnlinestretches3"
-                    target="_blank"><span>公式サイトへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- Kotlin Fest 2019 -->
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/event01.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>イベント運営</span>Kotlin Fest 2019</h3>
-                <p>撮影を担当しました。（当日スタッフ）</p>
-                <div class="btn">
-                  <a href="https://kotlin.connpass.com/event/129860/" class="btnlinestretches3"
-                    target="_blank"><span>イベント詳細ページへ</span></a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section class="works-area flex flex-wrap justify-between">
-            <figure class="img flipLeftTrigger">
-              <img src="img/Illustrator01.png" alt="" />
-            </figure>
-            <div class="content flipLeftTrigger">
-              <div class="content-area">
-                <h3><span>デザイン</span>Illustrator01</h3>
-                <p>チュートリアルを参考にデザインしました。</p>
-              </div>
-            </div>
-          </section>
-        </section>
-
-        <!-- Contact: links to social media accounts -->
-        <section id="contact" class="scroll-point">
-          <h2>
-            <span class="bgextend bgLRextendTrigger"><span class="bgappearTrigger">Contact</span></span>
-          </h2>
-          <p>
-            ご連絡は各種SNSからお願いします。
-          </p>
-          <ul class="socialEffect__box">
-            <li>
-              <a class="socialEffect__link icon-instagram" href="https://www.instagram.com/endo_takumi_photo/"
-                target="_blank"><i class="fab fa-instagram"></i></a>
-            </li>
-            <li>
-              <a class="socialEffect__link icon-github" href="https://github.com/ENDOTAKUMI" target="_blank"><i
-                  class="fab fa-github"></i></a>
-            </li>
-            <li>
-              <a class="socialEffect__link icon-twitter" href="https://twitter.com/endotakumi_dev" target="_blank"><i
-                  class="fab fa-twitter"></i></a>
-            </li>
-          </ul>
-        </section>
-
-        <div class="scroll-point"></div>
-      </main>
-    </div>
-
-    <!-- Footer: hamburger button, mobile slide-up nav, logo, copyright, page-top -->
-    <footer id="footer">
-      <div class="openbtn"><span></span><span>Menu</span><span></span></div>
-      <div id="g-nav">
-        <div id="g-nav-list">
-          <ul>
-            <li><a href="#profile">Profile</a></li>
-            <li><a href="#works">Works</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
       </div>
-      <p class="footer-logo">ENDO Takumi</p>
-      <small>&copy; ENDO Takumi All rights reserved.</small>
-      <p id="page-top"><a href="#">Top</a></p>
-    </footer>
-  </div>
+      <svg class="farewell" viewBox="-160 -130 320 250" aria-hidden="true">
+        <use href="#camera-shutter" x="-160" y="-130" width="320" height="250" />
+        <use href="#camera-body" x="-160" y="-130" width="320" height="250" />
+        <use href="#face-happy" x="-160" y="-130" width="320" height="250" />
+      </svg>
+    </section>
+  </main>
 
-  <!-- Scripts: jQuery, scrollgress (scroll progress bar), and site behavior -->
-  <script src="https://code.jquery.com/jquery-3.4.1.min.js"
-    integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollgress/2.0.0/scrollgress.min.js"></script>
+  <footer id="footer">
+    <small>&copy; ENDO Takumi All rights reserved.</small>
+    <a href="#top">いちばん上へ</a>
+  </footer>
+
+  <!-- Viewer: enlarged photo, opened from any `.photo` button -->
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <img id="viewer-image" src="data:," alt="" />
+    <div class="viewer-bar">
+      <p id="viewer-title"></p>
+      <button class="pill" id="viewer-close" type="button">閉じる</button>
+    </div>
+  </dialog>
+
   <script src="js/script.js"></script>
 </body>
-
 
 </html>

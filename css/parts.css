@@ -2,681 +2,337 @@
 
 /*!
  * parts.css
- * Component-level styles: splash screen, page transition, mobile and
- * desktop navigation, hamburger button, scroll progress bar, animated
- * buttons, page-top button, scroll-triggered animations, and social icons.
+ * Design tokens and components: pills, photos, camera, prints, viewer.
  */
 
 /*===========================================================*/
-/* Page transition: background extends (bottom to top) */
+/* Tokens: named by role */
 /*===========================================================*/
 
-/*========= Loading screen ===============*/
-#splash {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  background: #fff;
-  z-index: 9999999;
-  text-align: center;
-  color: #fff;
+:root {
+  color-scheme: light;
+  --ink: #2b1b4d;
+  --ink-soft: #63587c;
+  --paper: #fff;
+  --stage: #f8d348;
+  --table: #6b3fb0;
+  --camera: #5cc8c4;
+  --camera-pale: #e2f5f3;
+  --press: #d42a68;
+
+  --size-title: clamp(2.75rem, 1.6rem + 5vw, 5.25rem);
+  --size-heading: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --size-sub: 1.25rem;
+  --size-body: 1rem;
+  --size-note: 0.875rem;
+
+  --font-display: "Mochiy Pop One", "Hiragino Maru Gothic ProN", sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-#splash-logo {
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.visually-hidden {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-#splash-logo img {
-  width: 50px;
-}
-
-/*========= Page transition ===============*/
-
-/* Page transition animation */
-
-.splashbg {
-  display: none;
-}
-
-body.appear .splashbg {
-  display: block;
-  position: fixed;
-  z-index: 999;
-  width: 100%;
-  height: 100vh;
-  top: 0;
-  left: 0;
-  transform: scaleY(0);
-  background-color: rgb(9, 63, 180);
-  /* Extending background color */
-  animation-name: PageAnime;
-  animation-duration: 1.2s;
-  animation-timing-function: ease-in-out;
-  animation-fill-mode: forwards;
-}
-
-@keyframes PageAnime {
-  0% {
-    transform-origin: bottom;
-    transform: scaleY(0);
-  }
-
-  50% {
-    transform-origin: bottom;
-    transform: scaleY(1);
-  }
-
-  50.001% {
-    transform-origin: top;
-  }
-
-  100% {
-    transform-origin: top;
-    transform: scaleY(0);
-  }
-}
-
-/* Content that appears after the page transition */
-
-#wrapper {
-  opacity: 0;
-  /* Hidden initially (opacity 0) */
-}
-
-/* Appears once the body has the .appear class */
-body.appear #wrapper {
-  animation-name: PageAnimeAppear;
-  animation-duration: 1s;
-  animation-delay: 0.8s;
-  animation-fill-mode: forwards;
-  opacity: 0;
-}
-
-@keyframes PageAnimeAppear {
-  0% {
-    opacity: 0;
-  }
-
-  100% {
-    opacity: 1;
-  }
-}
-
-/*===========================================================*/
-/* Mobile nav: slides up from the bottom on click */
-/*===========================================================*/
-#g-nav {
-  /* Fixed position with high z-index to bring it to the front */
-  position: fixed;
-  z-index: 999;
-  /* Initial position and shape of the nav */
-  bottom: -120%;
-  width: 100%;
-  height: 100vh;
-  /* Nav height */
-  background: rgb(9, 63, 180);
-  /* Motion */
-  transition: all 0.6s;
-}
-
-/* Slide to 0 when the .panelactive class is added */
-#g-nav.panelactive {
-  bottom: 0;
-}
-
-/* Vertical scroll for the nav */
-#g-nav #g-nav-list {
-  /* Allow vertical scrolling when nav items overflow */
-  position: fixed;
-  z-index: 999;
-  width: 100%;
-  height: 100vh;
-  /* Visible height */
-  overflow: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Navigation */
-#g-nav ul {
-  /* Center the nav vertically and horizontally */
-  position: absolute;
-  z-index: 999;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-/* List layout */
-
-#g-nav li {
-  list-style: none;
-  text-align: center;
-}
-
-#g-nav li a {
-  color: #eee;
-  text-decoration: none;
-  padding: 10px;
-  display: block;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-weight: bold;
-}
-
-/*===========================================================*/
-/* Hamburger button: morphs into an X when active */
-/*===========================================================*/
-
-.openbtn {
-  position: fixed;
-  z-index: 9999;
-  /* Bring the button to the front */
-  top: 0;
-  right: 0;
-  cursor: pointer;
-  width: 80px;
-  height: 70px;
-  border-left: 2px solid #333;
-}
-
-/* Inside the button */
-.openbtn span {
-  display: inline-block;
-  transition: all 0.4s;
-  /* Animation settings */
-  position: absolute;
-}
-
-.openbtn span:nth-of-type(1),
-.openbtn span:nth-of-type(3) {
-  height: 2px;
-  background: #eee;
-  width: 30%;
-  opacity: 0;
-  top: 22px;
-  left: 20px;
-}
-
-.openbtn span:nth-of-type(2) {
-  top: 22px;
-  left: 18px;
-  text-transform: uppercase;
-  color: #333;
-  font-size: 0.9rem;
-}
-
-@media screen and (max-width: 550px) {
-  .openbtn span:nth-of-type(2) {
-    font-size: 0.8rem;
-  }
-}
-
-.openbtn span:nth-of-type(3) {
-  top: 35px;
-}
-
-/* When .active is added, the bars rotate into an X and the
-   "Menu" label (the second span) fades out */
-
-.openbtn.active span:nth-of-type(1),
-.openbtn.active span:nth-of-type(3) {
-  opacity: 1;
-}
-
-.openbtn.active span:nth-of-type(1) {
-  top: 28px;
-  left: 30px;
-  transform: translateY(6px) rotate(-45deg);
-}
-
-.openbtn.active span:nth-of-type(2) {
-  opacity: 0;
-}
-
-.openbtn.active span:nth-of-type(3) {
-  top: 40px;
-  left: 30px;
-  transform: translateY(-6px) rotate(45deg);
-}
-
-/*===========================================================*/
-/* Sticky nav: highlight the current section */
-/*===========================================================*/
-
-/*========= Current section indicator ===============*/
-
-#header {
-  position: fixed;
-  /* Fixed header */
-  height: 100px;
-  /* Header height */
-  width: 100%;
-  z-index: 9;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: #fff;
-}
-
-@media screen and (max-width: 990px) {
-  #header {
-    height: 75px;
-  }
-}
-
-#pc-nav ul {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  text-transform: uppercase;
-  margin: 0 0 0 5%;
-}
-
-#pc-nav li a {
-  display: block;
-  text-decoration: none;
-  color: #333;
-  padding: 0 15px;
-  transition: all 0.3s;
-}
-
-#pc-nav li.current a,
-#pc-nav li a:hover {
-  color: rgb(9, 63, 180);
-}
-
-/*===========================================================*/
-/* Scroll progress bar: extends with the scroll position */
-/*===========================================================*/
-
-.scrollgress {
-  z-index: 99;
-  /* High z-index so it sits above other positioned areas */
-}
-
-/*===========================================================*/
-/* Button: underline expands into a full background on hover */
-/*===========================================================*/
-
-.btnlinestretches3 {
-  /* Relative positioning so the underline can anchor to it */
-  position: relative;
-  /* Button shape */
-  color: #333;
-  padding: 5px 30px;
-  display: inline-block;
-  text-decoration: none;
-  outline: none;
-}
-
-/* Text */
-.btnlinestretches3 span {
-  /* High z-index keeps the text above the expanding background */
-  position: relative;
-  z-index: 2;
-}
-
-.btnlinestretches3:hover span {
-  color: #fff;
-}
-
-/* Underline */
-.btnlinestretches3::after {
-  content: "";
-  /* Absolute positioning to place the underline */
-  position: absolute;
-  z-index: 1;
-  bottom: 0;
-  left: 0;
-  /* Underline shape */
-  background: #333;
-  width: 100%;
-  height: 3px;
-  /* Animation */
-  transition: all 0.3s ease-in-out;
-}
-
-/* Underline expands into the background on hover */
-.btnlinestretches3:hover::after {
-  height: 100%;
-}
-
-/*===========================================================*/
-/* Page-top button: appears from the right after a scroll threshold */
-/*===========================================================*/
-
-/* Link shape */
-#page-top a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: rgb(9, 63, 180);
-  width: 60px;
-  height: 50px;
-  color: #fff;
-  text-align: center;
-  text-transform: uppercase;
-  text-decoration: none;
-  font-size: 0.6rem;
-  transition: all 0.3s;
-}
-
-#page-top a:hover {
-  background: #777;
-}
-
-/* Pin the link to the bottom-right */
-#page-top {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  /* Hidden initially */
-  opacity: 0;
-  transform: translateX(100px);
-}
-
-/* Slide-in: move from right to left */
-
-#page-top.LeftMove {
-  animation: LeftAnime 0.5s forwards;
-}
-
-@keyframes LeftAnime {
-  from {
-    opacity: 0;
-    transform: translateX(100px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* Slide-out: move from left to right */
-
-#page-top.RightMove {
-  animation: RightAnime 0.5s forwards;
-}
-
-@keyframes RightAnime {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(100px);
-  }
-}
-
-/*===========================================================*/
-/* Scroll-triggered animations */
-/*===========================================================*/
-
-/* Background sweep from the left */
-.bgextend {
-  animation-name: bgextendAnimeBase;
-  animation-duration: 1s;
-  animation-fill-mode: forwards;
-  position: relative;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  /* Hide the overflowing color element */
-  opacity: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-@keyframes bgextendAnimeBase {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-/* Inner element */
-.bgappear {
-  animation-name: bgextendAnimeSecond;
-  animation-duration: 1s;
-  animation-delay: 0.6s;
-  animation-fill-mode: forwards;
-  opacity: 0;
-}
-
-@keyframes bgextendAnimeSecond {
-  0% {
-    opacity: 0;
-  }
-
-  100% {
-    opacity: 1;
-  }
-}
-
-.bgLRextend::before {
-  animation-name: bgLRextendAnime;
-  animation-duration: 1s;
-  animation-fill-mode: forwards;
-  content: "";
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background-color: rgb(9, 63, 180);
-  /* Extending background color */
-}
-
-@keyframes bgLRextendAnime {
-  0% {
-    transform-origin: left;
-    transform: scaleX(0);
-  }
-
-  50% {
-    transform-origin: left;
-    transform: scaleX(1);
-  }
-
-  50.001% {
-    transform-origin: right;
-  }
-
-  100% {
-    transform-origin: right;
-    transform: scaleX(0);
-  }
-}
-
-/* Fade up from below */
-
-.fadeUp {
-  animation-name: fadeUpAnime;
-  animation-duration: 0.5s;
-  animation-fill-mode: forwards;
-  opacity: 0;
-}
-
-@keyframes fadeUpAnime {
-  from {
-    opacity: 0;
-    transform: translateY(100px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Flip toward the left */
-.flipLeft {
-  animation-name: flipLeftAnime;
-  animation-duration: 0.5s;
-  animation-fill-mode: forwards;
-  perspective-origin: left center;
-  opacity: 0;
-}
-
-@keyframes flipLeftAnime {
-  from {
-    transform: perspective(600px) translate3d(0, 0, 0) rotateY(30deg);
-    opacity: 0;
-  }
-
-  to {
-    transform: perspective(600px) translate3d(0, 0, 0) rotateY(0deg);
-    opacity: 1;
-  }
-}
-
-/* Mobile only: must be set on the parent of .flipLeftTrigger
-   or the animation does not run correctly */
-#profile,
-.works-area {
-  transform: translate3d(0, 0, 0);
-}
-
-/* Hide scroll-triggered elements until their animation runs */
-.bgLRextendTrigger,
-.bgappearTrigger,
-.fadeUpTrigger,
-.flipLeftTrigger {
-  opacity: 0;
-}
-
-/*===========================================================*/
-/* On scroll, the lower area overlaps the header */
-/*===========================================================*/
-
-#top-main {
-  width: 100%;
-  height: 100vh;
-  position: relative;
-}
-
-#top-main:before {
-  content: "";
+.skip {
   position: fixed;
-  top: 10vh;
-  left: 5%;
-  z-index: -1;
-  width: 90%;
-  height: 80vh;
-  /* Background image */
-  background: url("../img/main.png") no-repeat center;
-  background-size: cover;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+  padding: 8px 16px;
+  background: var(--paper);
+  transform: translateY(-200%);
 }
 
-@media screen and (max-width: 768px) {
-  #top-main:before {
-    background-position: top center;
-    background-size: auto 90%;
+.skip:focus {
+  transform: none;
+}
+
+/*===========================================================*/
+/* Links and buttons: shrink at once, spring back on release */
+/*===========================================================*/
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: scale 0.25s var(--ease-pop), background-color 0.15s;
+}
+
+.pill:active,
+.accounts a:active {
+  scale: 0.95;
+  transition-duration: 0.05s;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/*===========================================================*/
+/* Photo button: opens the viewer */
+/*===========================================================*/
+
+.photo {
+  display: block;
+  width: 100%;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--ink);
+  overflow: hidden;
+  cursor: zoom-in;
+  touch-action: manipulation;
+  transition: scale 0.25s var(--ease-pop);
+}
+
+.photo:active {
+  scale: 0.97;
+  transition-duration: 0.05s;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/*===========================================================*/
+/* Camera artwork */
+/*===========================================================*/
+
+.c-main,
+.c-side,
+.c-press,
+.c-ring {
+  stroke: var(--ink);
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+
+.c-main {
+  fill: var(--camera);
+}
+
+.c-side,
+.c-ring {
+  fill: var(--paper);
+}
+
+.c-press {
+  fill: var(--press);
+}
+
+.c-glass,
+.c-eye {
+  fill: var(--ink);
+}
+
+.c-shine {
+  fill: var(--paper);
+}
+
+.c-cheek {
+  fill: #f49bb8;
+}
+
+.c-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#camera {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 50%;
+  width: 58%;
+  margin-left: -29%;
+  border: 0;
+  border-radius: 40px;
+  background: none;
+  color: inherit;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+#camera svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.shutter {
+  transition: transform 0.25s var(--ease-pop);
+}
+
+#camera[data-face="press"] .shutter {
+  transform: translateY(16px);
+  transition-duration: 0.05s;
+}
+
+.face {
+  visibility: hidden;
+}
+
+#camera[data-face="smile"] .smile,
+#camera[data-face="press"] .press,
+#camera[data-face="happy"] .happy {
+  visibility: visible;
+}
+
+/*===========================================================*/
+/* Prints: slide out of the camera, then get filed to the side */
+/*===========================================================*/
+
+.prints {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.print {
+  position: absolute;
+  bottom: 8%;
+  left: 29%;
+  width: 42%;
+  padding: 2% 2% 0;
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: max(11px, 2.4cqw);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.6s var(--ease-pop);
+}
+
+.print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  animation: develop 1.4s ease-out both;
+}
+
+.print span {
+  display: block;
+  padding: 0.7em 0 0.8em;
+  white-space: nowrap;
+}
+
+@keyframes develop {
+  from {
+    filter: brightness(1.7) contrast(0.4) saturate(0);
   }
 }
 
-#container {
-  position: relative;
-  z-index: 1;
-  background: #fff;
+.print.is-out {
+  transform: translateY(-112%) rotate(-2deg);
+}
+
+.print.is-filed {
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
 }
 
 /*===========================================================*/
-/* Contact: social icons */
+/* Viewer */
 /*===========================================================*/
 
-.socialEffect__link {
-  margin: 0.3em;
+#viewer {
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+#viewer::backdrop {
+  background: rgb(43 27 77 / 0.8);
+}
+
+#viewer[open] {
+  animation: viewer-open 0.25s var(--ease-out);
+}
+
+@keyframes viewer-open {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+#viewer img {
   display: block;
-  width: 60px;
-  height: 60px;
-  line-height: 60px;
-  border-radius: 50%;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  color: #bfbfbf;
-  font-size: 1.6rem;
-  background: rgba(255, 255, 255, 0.1);
-  transition: transform ease-out 0.2s;
+  /* Largest size that keeps the whole photo and the bar on screen */
+  width: min(1200px, 92vw, (92dvh - 80px) * var(--ratio, 1.5));
+  height: auto;
+  background: var(--ink);
 }
 
-.socialEffect__box li {
-  display: inline-block;
+.viewer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  font-weight: 700;
 }
 
-.icon-instagram::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  z-index: -1;
-  transform: scale(0.9);
+.viewer-bar .pill {
+  flex: none;
 }
 
-.fab.fa-instagram {
-  display: inline-block;
-  color: #333;
+@media (hover: hover) {
+  .pill:hover {
+    background: var(--stage);
+  }
+
+  .link:hover {
+    text-decoration-thickness: 4px;
+  }
 }
 
-.icon-instagram:hover {
-  background: radial-gradient(circle farthest-corner at 32% 106%,
-      rgb(255, 225, 125) 0%,
-      rgb(255, 205, 105) 10%,
-      rgb(250, 145, 55) 28%,
-      rgb(235, 65, 65) 42%,
-      transparent 82%),
-    linear-gradient(135deg, rgb(35, 75, 215) 12%, rgb(195, 60, 190) 58%);
-  transform: scale(0.9);
-}
+@media (prefers-reduced-motion: reduce) {
 
-.icon-github::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  z-index: -1;
-  transform: scale(0.9);
-}
-
-.fab.fa-github {
-  display: inline-block;
-  color: #333;
-}
-
-.icon-github:hover {
-  background: rgb(221, 221, 221);
-  transform: scale(0.9);
-}
-
-.icon-twitter::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  z-index: -1;
-  transform: scale(0.9);
-}
-
-.fab.fa-twitter {
-  display: inline-block;
-  color: #333;
-}
-
-.icon-twitter:hover {
-  background: #00b0ed;
-  transform: scale(0.9);
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
