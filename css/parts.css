@@ -270,6 +270,15 @@
 /* Viewer */
 /*===========================================================*/
 
+/* Keep the page still behind the viewer, without shifting its width */
+html {
+  scrollbar-gutter: stable;
+}
+
+html:has(#viewer[open]) {
+  overflow: hidden;
+}
+
 #viewer {
   max-width: none;
   max-height: none;
