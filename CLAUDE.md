@@ -56,7 +56,7 @@ Sections: `#top` (hero), `#profile`, `#works`, `#contact`.
    for w in 800 1600; do cwebp -metadata icc -q 78 -resize $w 0 /path/to/original.png -o img/web/event10-$w.webp; done
    ```
 3. Copy an existing `<article class="work">` in index.html into the matching `<section class="year">` (newest first; add a new year section if needed)
-4. Update the `id`, image paths and `height`, title, description, links, and the title repeated in `aria-label`, `alt` and the visually hidden link text
+4. Update the `id`, image paths and `height`, title, date (`<time datetime>`), description, links, and the title repeated in `aria-label`, `alt` and the visually hidden link text
 5. Keep `data-shot` only if the owner took photos at the event; it adds the photo to the hero camera
 
 A year with one event is laid out as a single row automatically.
