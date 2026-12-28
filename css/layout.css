@@ -37,7 +37,6 @@ a {
 
 h1,
 h2,
-.logo,
 .year > h3 {
   font-family: var(--font-display);
   font-weight: 400;
@@ -80,9 +79,14 @@ h4 {
 }
 
 .logo {
-  padding: 10px 0;
-  text-decoration: none;
-  white-space: nowrap;
+  flex: none;
+  padding: 8px 0;
+}
+
+.logo img {
+  display: block;
+  width: auto;
+  height: 32px;
 }
 
 #header ul {
@@ -384,8 +388,9 @@ h1 {
     gap: 0;
   }
 
-  .logo {
-    font-size: var(--size-note);
+  /* The camera-only symbol replaces the full logo (see <picture>) */
+  .logo img {
+    height: 40px;
   }
 
   #top {
@@ -453,15 +458,5 @@ h1 {
 
   .farewell {
     width: 160px;
-  }
-}
-
-@media (max-width: 380px) {
-  .logo {
-    display: none;
-  }
-
-  #header {
-    justify-content: center;
   }
 }

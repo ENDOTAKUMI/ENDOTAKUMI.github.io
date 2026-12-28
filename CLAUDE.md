@@ -23,7 +23,9 @@ This is a static portfolio website for ENDO Takumi (遠藤 拓巳), hosted on Gi
 ├── js/
 │   └── script.js      # Camera, navigation highlight, photo viewer
 └── img/
-    ├── favicon.svg
+    ├── favicon.svg      # Simplified camera symbol for small sizes
+    ├── logo.svg         # Header logo
+    ├── logo-symbol.svg  # Camera-only logo for narrow screens
     └── web/           # Resized WebP files the page loads
 ```
 
